@@ -1,0 +1,13 @@
+{
+  "summary": "Two-bar LTS per-user-sales-lift comparison (initial window vs full LTS window, avg $/user) for an ad-attributed NTB cohort, with a lift ratio. Output is one wide row: cohort_label x {cohort_users, initial_window_sales_per_user, full_window_sales_per_user, lift_ratio}. Swap channel (SP/Display/any), comparison windows, sales grain (L1/brand/category), and country without breaking the chart or schema.",
+  "questions": [
+    "How much do our SP-attributed new-to-brand buyers spend in their first quarter versus over the following 12 months, and what's the per-user sales lift?",
+    "For the NTB cohort we acquired via Sponsored Products, what's the average lifetime-sales lift per user from the initial window to the full LTS window?",
+    "First-quarter vs full-year average sales per user for our SP NTB cohort — give me the two-bar lift comparison",
+    "What's the first-year per-user LTS lift for our Display-acquired NTB cohort? (swap channel to display)",
+    "Across all new-to-brand buyers we acquired through ads (SP and Display combined), what's the per-user sales lift from quarter one to year one? (swap channel to any)",
+    "Compare average sales per user in the first month vs the full year for our SP-acquired NTB cohort (swap comparison windows to 1 and 12 months)",
+    "What's the brand-level per-user sales lift, first quarter vs trailing 12 months, for our NTB cohort? (swap sales grain to brand); also show the category-level version (swap grain to category)",
+    "For our Display-acquired NTB cohort, what's the first-month vs 24-month per-user sales lift at brand grain? (combined swap: channel display + windows 1/24 + brand grain)"
+  ]
+}

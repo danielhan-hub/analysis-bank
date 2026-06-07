@@ -222,6 +222,16 @@ class AnalysisBankReceiver:
                     system_prompt=self._load_inspector_prompt(),
                     allowed_tools=["Read", "Glob", "Grep"],
                     model="opus",
+                    # Claude Code's headless (stream-json) mode injects the
+                    # retired budget-thinking dial by default. The Vertex Opus
+                    # 4.8 endpoint rejects it with a 400 (it requires adaptive
+                    # thinking), and the CLI doesn't forward `--thinking
+                    # adaptive` in headless mode — so the one reliable fix for
+                    # Opus agents is to disable budget thinking explicitly.
+                    # Leave non-Opus models (e.g. the haiku HyDE call) alone:
+                    # they still accept the dial. TODO: switch to adaptive once
+                    # the CLI/SDK forward it in stream-json mode.
+                    thinking={"type": "disabled"},
                     cwd=str(candidate_dir),
                     permission_mode="bypassPermissions",
                     max_turns=self.max_agent_turns,

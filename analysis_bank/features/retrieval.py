@@ -442,6 +442,12 @@ async def _panel_jury(
             system_prompt=system_prompt,
             allowed_tools=[],
             model="opus",
+            # Headless CLI injects the retired budget-thinking dial by default;
+            # Vertex Opus 4.8 rejects it with a 400. Disable it explicitly.
+            # (The haiku HyDE call above is unaffected — non-Opus models still
+            # accept the dial.) TODO: move to adaptive once the CLI/SDK forward
+            # `--thinking adaptive` in stream-json mode.
+            thinking={"type": "disabled"},
             permission_mode="bypassPermissions",
             max_turns=2,
             env=sdk_env,

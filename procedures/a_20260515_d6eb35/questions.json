@@ -1,0 +1,16 @@
+{
+  "summary": "Cross-campaign SKU overlap within an account: for target campaign(s), list every product they advertise that is ALSO currently advertised by other active SP/Display campaigns in the same account. Output is a product-level table with arrays of other_campaign_ids/names/types. Swap points: target campaign list, comparison account, country, display snapshot lookback, optional brand/category output filter — all preserve the same product-overlap inventory shape.",
+  "questions": [
+    "Which SKUs advertised by campaign X are also currently advertised by other active campaigns in the same account, and which other campaigns are they?",
+    "For Sponsored Product campaign 330532, list every other currently-active campaign in the same Hershey account that pushes any of its products, and give me a per-SKU count of overlap.",
+    "Cross-campaign product overlap: which products in this campaign are duplicated across the rest of my portfolio?",
+    "Which SKUs in this brand's SP+Display lineup appear in multiple of our currently-active campaigns at once? (swap target campaign list → all of one brand's active campaigns)",
+    "Find every product in our Reese's campaigns that another Hershey campaign is also advertising right now. (swap target list → multi-campaign by brand)",
+    "For agency-managed account Y, identify SKUs being pushed simultaneously by multiple of its non-target campaigns. (swap account_id → agency account)",
+    "Which products in this Display campaign overlap with what our SP campaigns are advertising in the same account? (swap target campaign type SP → Display, no SQL change)",
+    "In Canada, which SKUs in our active CMG campaign are also being run by other campaigns in the same account? (swap v_country_id → 124)",
+    "Restrict the cross-campaign overlap report to only Snickers-branded SKUs. (swap v_brand_ids → Snickers brand id; everything else canonical)",
+    "Identify SKUs causing internal auction self-competition for this account: which products are advertised by 2+ currently-active campaigns simultaneously? (swap account_id; targets = campaigns suspected of duplication)",
+    "Which of our active campaigns are double-pushing the same SKUs, creating ad-creative duplication across SP and Display? (combined swap: account scope + target list = all active campaigns in account)"
+  ]
+}
